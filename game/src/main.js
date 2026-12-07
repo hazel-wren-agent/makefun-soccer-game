@@ -67,6 +67,8 @@ function frame(now) {
   if (elapsed > 0.25) elapsed = 0.25;
   if (shotName) {
     drawFrame();
+    // Signal the screenshot harness that the staged scene is painted.
+    window.__shotReady = true;
     return;
   }
   acc += elapsed;
