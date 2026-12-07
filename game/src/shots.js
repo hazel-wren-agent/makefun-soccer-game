@@ -49,8 +49,9 @@ export function stageShot(name, world) {
       state.phaseT = Math.min(state.phaseT, STEP);
     }
     world.step(STEP, autopilotInput(world));
-    if (name === 'end' && state.clock > 4 && state.phase === PHASE_PLAY) {
-      // Jump close to full time so the end frame shows a settled scoreline.
+    if (name === 'end' && i * STEP > 100 && state.clock > 4 && state.phase === PHASE_PLAY) {
+      // Only near the end of the run, jump close to full time so the end
+      // frame shows the scoreline the long simulation actually produced.
       state.clock = 3;
     }
   }
